@@ -1,0 +1,196 @@
+---
+import { gymConfig, getWhatsAppUrl } from '../data/gymConfig';
+---
+
+<section class="py-16 sm:py-24 lg:py-32 relative overflow-hidden bg-[var(--bg-main)]">
+  
+  <!-- Subtle Ambient Glow -->
+  <div class="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-[#ccff00]/8 rounded-full blur-[130px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      
+      <!-- Left Content / Value Proposition (7 cols) -->
+      <div class="lg:col-span-7 space-y-6 reveal-fade-up">
+        
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-main)] text-[#84cc16] dark:text-[#ccff00] text-xs font-bold uppercase tracking-widest shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-[#84cc16] dark:bg-[#ccff00] animate-ping"></span>
+          <span>Instant Mobile Conversions</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase font-['Bebas_Neue',sans-serif] text-[var(--text-main)] leading-none">
+          CONVERT INSTAGRAM VISITORS <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#84cc16] to-[#25D366] dark:from-[#ccff00] dark:to-[#25D366]">
+            INTO PAYING MEMBERS.
+          </span>
+        </h2>
+
+        <p class="text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-xl">
+          Over 92% of gym prospects visit on their smartphones. Our engineered conversion funnel lets them enquire about plans and book a gym visit directly on WhatsApp in under 5 seconds.
+        </p>
+
+        <!-- 3 Feature Points -->
+        <div class="space-y-4 pt-2">
+          
+          <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0 text-xl font-bold">
+              ⚡
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-[var(--text-main)]">
+                Zero Friction WhatsApp Inquiries
+              </h4>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                No long boring forms. Prospects tap once, WhatsApp opens with their message ready to send.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-[#ccff00]/15 text-[#84cc16] dark:text-[#ccff00] flex items-center justify-center shrink-0 text-xl font-bold">
+              🏢
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-[var(--text-main)]">
+                Instant Facility Tour Booking
+              </h4>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                Streamlined tour scheduling gets interested prospects through your gym doors fast.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0 text-xl font-bold">
+              📍
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-[var(--text-main)]">
+                1-Tap GPS Direction Navigation
+              </h4>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                Launches Google Maps with your exact gym location and parking directions instantly.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <a
+            href={getWhatsAppUrl(gymConfig.whatsappMessages.hero)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shimmer inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-black bg-[#ccff00] hover:bg-[#b8e600] rounded-xl transition-all shadow-[0_0_20px_rgba(204,255,0,0.3)] active:scale-95 text-center"
+          >
+            <span>Test Live Mobile Flow</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right: Interactive Animated Smartphone Mockup (5 cols) -->
+      <div class="lg:col-span-5 flex justify-center reveal-zoom-in">
+        
+        <div class="relative w-full max-w-[320px] sm:max-w-[340px] animate-float">
+          
+          <!-- Outer Phone Frame -->
+          <div class="relative rounded-[40px] bg-neutral-900 border-[6px] border-neutral-800 shadow-[0_25px_60px_rgba(0,0,0,0.6)] p-3 overflow-hidden">
+            
+            <!-- Dynamic Island / Speaker Notch -->
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-4 bg-black rounded-full z-30 flex items-center justify-end px-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            </div>
+
+            <!-- Phone Screen Surface -->
+            <div class="rounded-[30px] bg-[#0c0e12] border border-[#20242e] overflow-hidden pt-7 pb-4 px-3 space-y-3">
+              
+              <!-- Mini Header -->
+              <div class="flex items-center justify-between pb-2 border-b border-[#20242e]/80">
+                <div class="flex items-center gap-1.5">
+                  <div class="w-6 h-6 rounded-md bg-[#ccff00] flex items-center justify-center text-black font-black text-[10px]">
+                    IC
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-bold text-white leading-tight">Ironcore Desk</div>
+                    <div class="text-[8px] text-emerald-400 font-semibold flex items-center gap-0.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online
+                    </div>
+                  </div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-[#20242e] text-neutral-300 font-mono">
+                  JAIPUR
+                </span>
+              </div>
+
+              <!-- Animated Chat Conversation Stream -->
+              <div class="space-y-2.5 py-1 text-xs">
+                
+                <!-- Incoming Client Message -->
+                <div class="flex items-end justify-end animate-pop-bubble" style="animation-delay: 0.2s;">
+                  <div class="max-w-[85%] bg-[#005c4b] text-white p-2.5 rounded-2xl rounded-tr-none text-[11px] shadow-sm">
+                    <p class="leading-tight">Hi, I'm interested in the membership plans at Ironcore Fitness! 🏋️‍♂️</p>
+                    <span class="text-[9px] text-emerald-300/80 block text-right mt-1">10:42 AM ✓✓</span>
+                  </div>
+                </div>
+
+                <!-- Gym Auto-VIP Response -->
+                <div class="flex items-end gap-1.5 animate-pop-bubble" style="animation-delay: 1.2s;">
+                  <div class="w-5 h-5 rounded-full bg-[#ccff00] text-black font-black text-[8px] flex items-center justify-center shrink-0">
+                    IC
+                  </div>
+                  <div class="max-w-[85%] bg-[#1f2c34] text-neutral-100 p-2.5 rounded-2xl rounded-tl-none text-[11px] shadow-sm">
+                    <p class="leading-tight">Hey! We'd love to show you around! 🎉</p>
+                    <p class="text-[10px] text-neutral-300 mt-1">We are at Kings Road, Nirman Nagar. When would you like to drop by for a tour?</p>
+                    <span class="text-[9px] text-neutral-400 block text-right mt-1">10:42 AM</span>
+                  </div>
+                </div>
+
+                <!-- Tour Reservation Card in Mockup -->
+                <div class="p-3 rounded-xl bg-gradient-to-br from-[#181c24] to-[#101217] border border-[#ccff00]/40 shadow-lg animate-pop-bubble" style="animation-delay: 2.2s;">
+                  <div class="flex items-center justify-between text-[10px] font-bold text-[#ccff00] uppercase tracking-wider mb-1">
+                    <span>GYM TOUR INVITATION</span>
+                    <span class="text-white">VIP VISIT</span>
+                  </div>
+                  <div class="text-xs font-extrabold text-white font-['Syne',sans-serif]">
+                    IRONCORE FITNESS
+                  </div>
+                  <div class="text-[9px] text-neutral-400">
+                    Includes: Full facility walk-through & coach consultation
+                  </div>
+                  <div class="mt-2 pt-2 border-t border-[#20242e] flex items-center justify-between text-[9px] text-neutral-400">
+                    <span>Visit ID: #ICF-2026</span>
+                    <span class="text-emerald-400 font-bold">● Active Today</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Mockup Quick Response Input Bar -->
+              <div class="pt-2 flex items-center gap-1.5 bg-[#13161c] p-2 rounded-xl border border-[#20242e]">
+                <span class="text-xs">💬</span>
+                <span class="text-[10px] text-neutral-400 flex-1">Type message...</span>
+                <div class="w-6 h-6 rounded-lg bg-[#25D366] text-white flex items-center justify-center text-[10px]">
+                  ➤
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Decorative Glow Halo -->
+          <div class="absolute -inset-4 bg-gradient-to-r from-[#ccff00]/20 to-[#25D366]/20 rounded-[50px] blur-xl -z-10 opacity-70"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

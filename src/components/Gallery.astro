@@ -1,0 +1,72 @@
+---
+import { gymConfig } from '../data/gymConfig';
+---
+
+<section id="gallery" class="py-16 sm:py-24 lg:py-32 relative bg-[var(--bg-card-alt)] border-t border-[var(--border-main)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-20 gap-4 sm:gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-main)] text-[#84cc16] dark:text-[#ccff00] text-xs font-bold uppercase tracking-widest mb-2.5 shadow-sm">
+          Inside Ironcore
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase font-['Bebas_Neue',sans-serif] text-[var(--text-main)]">
+          THE TRAINING ATMOSPHERE.
+        </h2>
+        <p class="mt-2 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal max-w-xl">
+          Take a look inside our facility — designed for focus, maximum intensity, and zero distractions.
+        </p>
+      </div>
+
+      <a
+        href={gymConfig.socialLinks.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#84cc16] dark:text-[#ccff00] hover:text-[var(--text-main)] transition-colors"
+      >
+        <span>Follow @IroncoreJaipur on Instagram</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+      {gymConfig.galleryImages.map((item) => (
+        <div class={`group relative rounded-2xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-main)] shadow-lg min-h-[220px] sm:min-h-[260px] ${item.spanClass || ''}`}>
+          
+          <img
+            src={item.url}
+            alt={item.title}
+            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-90 group-hover:brightness-100"
+            loading="lazy"
+          />
+
+          <!-- Gradient Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity duration-300"></div>
+
+          <!-- Bottom Caption -->
+          <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 flex items-end justify-between">
+            <div>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#ccff00] block mb-0.5">
+                {item.category}
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-tight">
+                {item.title}
+              </h3>
+            </div>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,141 @@
+---
+import { gymConfig } from '../data/gymConfig';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${gymConfig.gymName} | Premium Gym in Jaipur`,
+  description = `Train stronger at ${gymConfig.gymName}, a premier luxury fitness club in ${gymConfig.location}. Expert trainers, Olympic-grade equipment, and flexible membership plans.`,
+  ogImage = "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://ironcorefitness.in').toString();
+
+// Structured JSON-LD Data for SEO
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": "HealthClub",
+  "name": gymConfig.gymName,
+  "description": description,
+  "image": ogImage,
+  "telephone": gymConfig.phone,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Plot 42, Kings Road, Nirman Nagar",
+    "addressLocality": "Jaipur",
+    "addressRegion": "Rajasthan",
+    "postalCode": "302019",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "26.8920",
+    "longitude": "75.7600"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "05:30",
+      "closes": "22:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday"],
+      "opens": "07:00",
+      "closes": "13:00"
+    }
+  ],
+  "priceRange": "₹1,999 - ₹14,999",
+  "currenciesAccepted": "INR"
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Theme Initialization Script -->
+    <script is:inline>
+      (function() {
+        const storedTheme = localStorage.getItem('ironcore-theme');
+        if (storedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        }
+      })();
+    </script>
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="gym in jaipur, premium gym jaipur, fitness center jaipur, personal training jaipur, strength training jaipur, best gym jaipur, ironcore fitness" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={gymConfig.gymName} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImage} />
+
+    <!-- Theme Color & Mobile Settings -->
+    <meta name="theme-color" content="#08090b" id="meta-theme-color" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="bg-[var(--bg-main)] text-[var(--text-main)] antialiased selection:bg-[#ccff00] selection:text-black min-h-screen flex flex-col font-sans overflow-x-hidden w-full relative transition-colors duration-300">
+    <slot />
+
+    <!-- Universal Scroll-Triggered Reveal Script -->
+    <script>
+      const observerCallback: IntersectionObserverCallback = (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(observerCallback, {
+        root: null,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.12,
+      });
+
+      document.querySelectorAll('.reveal-fade-up, .reveal-zoom-in').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

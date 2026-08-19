@@ -1,0 +1,55 @@
+---
+import { gymConfig, getWhatsAppUrl, getTelUrl } from '../data/gymConfig';
+
+const whatsappUrl = getWhatsAppUrl(gymConfig.whatsappMessages.general);
+const joinUrl = getWhatsAppUrl(gymConfig.whatsappMessages.hero);
+const mobileTelUrl = getTelUrl(gymConfig.phone);
+---
+
+<!-- Mobile Floating App Bottom Bar (Visible on mobile only) -->
+<aside
+  aria-label="Mobile Bottom Navigation"
+  class="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-[var(--nav-bg)] backdrop-blur-2xl border-t border-[var(--border-main)] px-3 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] shadow-[0_-10px_35px_rgba(0,0,0,0.5)]"
+>
+  <div class="flex items-center gap-2 max-w-md mx-auto">
+    
+    <!-- Quick Call Icon Button -->
+    <a
+      href={mobileTelUrl}
+      aria-label="Call gym"
+      class="w-12 h-12 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center text-[#84cc16] dark:text-[#ccff00] active:scale-90 transition-transform shrink-0 shadow-sm"
+    >
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </a>
+
+    <!-- WhatsApp Us Button with live pulse dot -->
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] text-[var(--text-main)] active:scale-95 transition-transform font-bold text-xs uppercase tracking-wider shadow-sm"
+    >
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+      <svg class="w-4 h-4 text-[#25D366] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.98.577 3.824 1.574 5.385L2 22l4.721-1.537c1.516.924 3.284 1.458 5.176 1.458 5.537 0 10.031-4.494 10.031-10.031 0-5.537-4.494-10.031-10.031-10.031zm5.836 14.286c-.244.686-1.42 1.309-1.968 1.385-.503.07-1.144.1-3.666-.948-2.684-1.118-4.398-3.86-4.532-4.04-.134-.18-1.074-1.428-1.074-2.723 0-1.295.682-1.932.923-2.193.242-.26.527-.327.703-.327.176 0 .352.002.507.01.165.008.384-.063.6.455.225.541.77 1.878.837 2.015.068.136.113.296.023.476-.09.18-.135.292-.27.45-.135.158-.284.352-.405.473-.135.135-.277.281-.12.55.158.27.7 1.155 1.503 1.87 1.034.92 1.905 1.205 2.176 1.34.27.135.428.113.585-.068.158-.18.676-.788.856-1.058.18-.27.36-.225.6-.135.24.09 1.526.72 1.789.851.263.131.439.197.503.308.064.11.064.646-.18 1.332z"/>
+      </svg>
+      <span class="truncate">WhatsApp</span>
+    </a>
+
+    <!-- Join Now CTA Button with Shimmer -->
+    <a
+      href={joinUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-shimmer flex-1 min-h-[48px] inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-[#ccff00] text-black active:scale-95 transition-transform font-extrabold text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(204,255,0,0.35)]"
+    >
+      <span class="truncate">Join Now</span>
+      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+
+  </div>
+</aside>

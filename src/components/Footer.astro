@@ -1,0 +1,143 @@
+---
+import { gymConfig, getWhatsAppUrl, getTelUrl } from '../data/gymConfig';
+
+const currentYear = new Date().getFullYear();
+const footerTelUrl = getTelUrl(gymConfig.phone);
+---
+
+<footer class="bg-[var(--footer-bg)] border-t border-[var(--border-main)] text-neutral-400 text-sm pb-24 sm:pb-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-12">
+      
+      <!-- Brand column -->
+      <div class="sm:col-span-2 space-y-3 sm:space-y-4">
+        <a href="#hero" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#ccff00] flex items-center justify-center text-black font-black text-base shadow-[0_0_12px_rgba(204,255,0,0.3)]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12" />
+            </svg>
+          </div>
+          <span class="text-xl font-extrabold tracking-wider font-['Syne',sans-serif] text-white">
+            IRON<span class="text-[#ccff00]">CORE</span>
+          </span>
+        </a>
+        <p class="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-sm">
+          Jaipur's premier fitness destination. Built with Olympic-grade strength equipment, science-backed personal training, and an ambitious athletic community.
+        </p>
+        
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3 pt-1">
+          <a
+            href={gymConfig.socialLinks.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-10 h-10 rounded-lg bg-[#13161c] border border-[#20242e] flex items-center justify-center text-neutral-300 hover:text-[#ccff00] hover:border-[#ccff00]/40 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a
+            href={gymConfig.socialLinks.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            class="w-10 h-10 rounded-lg bg-[#13161c] border border-[#20242e] flex items-center justify-center text-neutral-300 hover:text-[#ccff00] hover:border-[#ccff00]/40 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          <a
+            href={getWhatsAppUrl(gymConfig.whatsappMessages.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            class="w-10 h-10 rounded-lg bg-[#13161c] border border-[#20242e] flex items-center justify-center text-neutral-300 hover:text-[#ccff00] hover:border-[#ccff00]/40 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.98.577 3.824 1.574 5.385L2 22l4.721-1.537c1.516.924 3.284 1.458 5.176 1.458 5.537 0 10.031-4.494 10.031-10.031 0-5.537-4.494-10.031-10.031-10.031zm5.836 14.286c-.244.686-1.42 1.309-1.968 1.385-.503.07-1.144.1-3.666-.948-2.684-1.118-4.398-3.86-4.532-4.04-.134-.18-1.074-1.428-1.074-2.723 0-1.295.682-1.932.923-2.193.242-.26.527-.327.703-.327.176 0 .352.002.507.01.165.008.384-.063.6.455.225.541.77 1.878.837 2.015.068.136.113.296.023.476-.09.18-.135.292-.27.45-.135.158-.284.352-.405.473-.135.135-.277.281-.12.55.158.27.7 1.155 1.503 1.87 1.034.92 1.905 1.205 2.176 1.34.27.135.428.113.585-.068.158-.18.676-.788.856-1.058.18-.27.36-.225.6-.135.24.09 1.526.72 1.789.851.263.131.439.197.503.308.064.11.064.646-.18 1.332z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Navigation -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3 sm:mb-4">
+          Navigation
+        </h4>
+        <ul class="space-y-2 text-xs sm:text-sm">
+          <li><a href="#hero" class="hover:text-[#ccff00] transition-colors py-1 block">Home</a></li>
+          <li><a href="#why-us" class="hover:text-[#ccff00] transition-colors py-1 block">Why Ironcore</a></li>
+          <li><a href="#facilities" class="hover:text-[#ccff00] transition-colors py-1 block">Facilities</a></li>
+          <li><a href="#membership" class="hover:text-[#ccff00] transition-colors py-1 block">Membership Plans</a></li>
+          <li><a href="#trainers" class="hover:text-[#ccff00] transition-colors py-1 block">Certified Trainers</a></li>
+          <li><a href="#reviews" class="hover:text-[#ccff00] transition-colors py-1 block">Member Reviews</a></li>
+          <li><a href="#gallery" class="hover:text-[#ccff00] transition-colors py-1 block">Gallery</a></li>
+          <li><a href="#faqs" class="hover:text-[#ccff00] transition-colors py-1 block">FAQs</a></li>
+          <li><a href="#location" class="hover:text-[#ccff00] transition-colors py-1 block">Location & Hours</a></li>
+        </ul>
+      </div>
+
+      <!-- Opening Hours -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3 sm:mb-4">
+          Timings
+        </h4>
+        <ul class="space-y-2.5 text-xs">
+          <li>
+            <span class="text-neutral-300 font-semibold block">Mon – Sat</span>
+            <span class="text-[#ccff00] font-mono font-medium">5:30 AM – 10:00 PM</span>
+          </li>
+          <li>
+            <span class="text-neutral-300 font-semibold block">Sunday</span>
+            <span class="text-neutral-400 font-mono font-medium">7:00 AM – 1:00 PM</span>
+          </li>
+          <li class="pt-1 text-[11px] text-neutral-500">
+            * Lockers open 15m before floor opening
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3 sm:mb-4">
+          Contact Desk
+        </h4>
+        <ul class="space-y-2 text-xs">
+          <li class="text-neutral-300">
+            <span class="block text-neutral-500 text-[10px] uppercase font-bold">Location</span>
+            {gymConfig.location}
+          </li>
+          <li>
+            <span class="block text-neutral-500 text-[10px] uppercase font-bold">Phone</span>
+            <a href={footerTelUrl} class="text-white hover:text-[#ccff00] font-semibold transition-colors py-0.5 block">
+              {gymConfig.phone}
+            </a>
+          </li>
+          <li>
+            <span class="block text-neutral-500 text-[10px] uppercase font-bold">Email</span>
+            <a href={`mailto:${gymConfig.email}`} class="hover:text-[#ccff00] transition-colors py-0.5 block">
+              {gymConfig.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-[#20242e] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500 text-center sm:text-left">
+      <p>© {currentYear} {gymConfig.gymName}. All rights reserved.</p>
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="text-neutral-400">High-Performance Demo Template</span>
+        <span>•</span>
+        <span class="text-[#ccff00]">Dark/Light Mode Ready</span>
+      </div>
+    </div>
+
+  </div>
+</footer>

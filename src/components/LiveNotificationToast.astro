@@ -1,0 +1,135 @@
+---
+---
+
+<!-- Live Activity Toast Notification Widget -->
+<div
+  id="live-activity-toast"
+  class="fixed bottom-20 sm:bottom-6 left-3 right-3 sm:right-auto sm:left-6 z-40 hidden w-auto sm:max-w-sm bg-[var(--bg-surface)]/95 border border-[var(--border-main)] backdrop-blur-xl rounded-2xl p-3 shadow-2xl animate-toast transition-all duration-300 pointer-events-auto"
+  role="status"
+  aria-live="polite"
+>
+  <div class="flex items-center gap-3">
+    <div id="toast-icon-bg" class="w-10 h-10 rounded-xl bg-[#ccff00]/15 text-lg flex items-center justify-center shrink-0 border border-[#ccff00]/30 shadow-sm">
+      <span id="toast-icon">⚡</span>
+    </div>
+    
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between gap-1">
+        <span id="toast-title" class="text-xs font-bold text-[var(--text-main)] truncate">
+          New Membership Enquiry
+        </span>
+        <span id="toast-time" class="text-[9px] text-[var(--text-muted)] shrink-0 font-medium">
+          2m ago
+        </span>
+      </div>
+      <p id="toast-desc" class="text-[11px] text-[var(--text-sub)] truncate leading-tight mt-0.5">
+        Rahul S. from Nirman Nagar
+      </p>
+    </div>
+
+    <!-- Close button -->
+    <button
+      id="close-toast-btn"
+      type="button"
+      aria-label="Dismiss notification"
+      class="text-neutral-500 hover:text-[var(--text-main)] p-1 transition-colors cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const toast = document.getElementById('live-activity-toast');
+  const toastIcon = document.getElementById('toast-icon');
+  const toastTitle = document.getElementById('toast-title');
+  const toastDesc = document.getElementById('toast-desc');
+  const toastTime = document.getElementById('toast-time');
+  const closeToastBtn = document.getElementById('close-toast-btn');
+
+  const notifications = [
+    {
+      icon: "⚡",
+      title: "New Membership Enquiry",
+      desc: "Rahul M. • Nirman Nagar, Jaipur",
+      time: "Just now",
+    },
+    {
+      icon: "💳",
+      title: "New Annual Membership",
+      desc: "Vikram R. • Jaipur",
+      time: "4m ago",
+    },
+    {
+      icon: "🏋️‍♂️",
+      title: "Personal Training Booked",
+      desc: "Ananya D. with Coach Arjun",
+      time: "7m ago",
+    },
+    {
+      icon: "⭐",
+      title: "5.0 ★ Google Review",
+      desc: '"Top quality equipment and certified coaches!"',
+      time: "11m ago",
+    },
+    {
+      icon: "🏢",
+      title: "Facility Tour Scheduled",
+      desc: "Karan J. for 6:00 PM session",
+      time: "15m ago",
+    },
+  ];
+
+  let currentIndex = 0;
+  let isDismissed = false;
+  let intervalId: number | null = null;
+  let hideTimeoutId: number | null = null;
+
+  function showNextNotification() {
+    if (!toast || isDismissed || document.visibilityState === 'hidden') return;
+
+    const data = notifications[currentIndex];
+    if (toastIcon) toastIcon.textContent = data.icon;
+    if (toastTitle) toastTitle.textContent = data.title;
+    if (toastDesc) toastDesc.textContent = data.desc;
+    if (toastTime) toastTime.textContent = data.time;
+
+    toast.classList.remove('hidden');
+
+    if (hideTimeoutId) clearTimeout(hideTimeoutId);
+    hideTimeoutId = window.setTimeout(() => {
+      if (!isDismissed && toast) {
+        toast.classList.add('hidden');
+      }
+    }, 5500);
+
+    currentIndex = (currentIndex + 1) % notifications.length;
+  }
+
+  function startLoop() {
+    if (intervalId) clearInterval(intervalId);
+    intervalId = window.setInterval(showNextNotification, 14000);
+  }
+
+  setTimeout(() => {
+    showNextNotification();
+    startLoop();
+  }, 3500);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !isDismissed) {
+      startLoop();
+    } else if (intervalId) {
+      clearInterval(intervalId);
+    }
+  });
+
+  closeToastBtn?.addEventListener('click', () => {
+    isDismissed = true;
+    if (intervalId) clearInterval(intervalId);
+    if (hideTimeoutId) clearTimeout(hideTimeoutId);
+    toast?.classList.add('hidden');
+  });
+</script>

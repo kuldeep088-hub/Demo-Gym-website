@@ -1,0 +1,178 @@
+---
+import { gymConfig, getWhatsAppUrl, getTelUrl } from '../data/gymConfig';
+
+const enquiryOptions = [
+  {
+    id: "membership",
+    title: "Membership Pricing Plans",
+    desc: "Get monthly, quarterly & annual rates with current offers.",
+    icon: "💳",
+    badge: "BEST VALUE",
+    message: gymConfig.whatsappMessages.hero,
+  },
+  {
+    id: "tour",
+    title: "Guided Gym Tour & Visit",
+    desc: "Experience the equipment, atmosphere & locker rooms in person.",
+    icon: "🏢",
+    badge: "RECOMMENDED",
+    message: gymConfig.whatsappMessages.freeTrial,
+  },
+  {
+    id: "trainer",
+    title: "Personal Trainer Consultation",
+    desc: "Discuss 1-on-1 coaching, fat loss & hypertrophy goals.",
+    icon: "🏋️‍♂️",
+    badge: "POPULAR",
+    message: gymConfig.whatsappMessages.trainer,
+  },
+  {
+    id: "diet",
+    title: "Body Composition Assessment",
+    desc: "Get InBody analysis & personalized workout split orientation.",
+    icon: "📊",
+    badge: "MEMBER PERK",
+    message: gymConfig.whatsappMessages.dietConsult,
+  },
+];
+
+const modalTelUrl = getTelUrl(gymConfig.phone);
+---
+
+<!-- Interactive Bottom Sheet Modal for Mobile & Desktop -->
+<div
+  id="quick-enquiry-modal"
+  class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300"
+  aria-labelledby="modal-title"
+  role="dialog"
+  aria-modal="true"
+>
+  <!-- Backdrop click to close -->
+  <div id="modal-backdrop" class="absolute inset-0"></div>
+
+  <!-- Sheet Container -->
+  <div class="relative z-10 w-full max-w-lg bg-[var(--bg-surface)] border-t sm:border border-[var(--border-main)] rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto">
+    
+    <!-- Top Grabber Bar on Mobile -->
+    <div class="w-12 h-1.5 bg-neutral-600 rounded-full mx-auto mb-4 sm:hidden"></div>
+
+    <!-- Header -->
+    <div class="flex items-start justify-between mb-5">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#84cc16] dark:text-[#ccff00] mb-1">
+          <span class="w-2 h-2 rounded-full bg-[#84cc16] dark:bg-[#ccff00] animate-ping"></span>
+          <span>Instant WhatsApp Desk</span>
+        </div>
+        <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-[var(--text-main)] font-['Syne',sans-serif]">
+          How can we help you?
+        </h3>
+        <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
+          Tap an option to start a direct WhatsApp chat with our team.
+        </p>
+      </div>
+
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Close modal"
+        class="w-9 h-9 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border-main)] flex items-center justify-center text-[var(--text-main)] hover:bg-neutral-800 transition-colors shrink-0 ml-2"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Options List -->
+    <div class="space-y-2.5">
+      {enquiryOptions.map((opt) => (
+        <a
+          href={getWhatsAppUrl(opt.message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="modal-option-link group flex items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[#ccff00]/60 active:scale-98 transition-all duration-200 shadow-sm"
+        >
+          <div class="flex items-center gap-3.5">
+            <span class="text-2xl sm:text-3xl shrink-0 p-2 rounded-xl bg-[var(--bg-card-alt)] border border-[var(--border-main)]">
+              {opt.icon}
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-[var(--text-main)] group-hover:text-[#84cc16] dark:group-hover:text-[#ccff00] transition-colors">
+                  {opt.title}
+                </span>
+                {opt.badge && (
+                  <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#ccff00] text-black uppercase tracking-wider">
+                    {opt.badge}
+                  </span>
+                )}
+              </div>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5 leading-snug">
+                {opt.desc}
+              </p>
+            </div>
+          </div>
+
+          <div class="w-8 h-8 rounded-full bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0 ml-2 group-hover:bg-[#25D366] group-hover:text-white transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.98.577 3.824 1.574 5.385L2 22l4.721-1.537c1.516.924 3.284 1.458 5.176 1.458 5.537 0 10.031-4.494 10.031-10.031 0-5.537-4.494-10.031-10.031-10.031zm5.836 14.286c-.244.686-1.42 1.309-1.968 1.385-.503.07-1.144.1-3.666-.948-2.684-1.118-4.398-3.86-4.532-4.04-.134-.18-1.074-1.428-1.074-2.723 0-1.295.682-1.932.923-2.193.242-.26.527-.327.703-.327.176 0 .352.002.507.01.165.008.384-.063.6.455.225.541.77 1.878.837 2.015.068.136.113.296.023.476-.09.18-.135.292-.27.45-.135.158-.284.352-.405.473-.135.135-.277.281-.12.55.158.27.7 1.155 1.503 1.87 1.034.92 1.905 1.205 2.176 1.34.27.135.428.113.585-.068.158-.18.676-.788.856-1.058.18-.27.36-.225.6-.135.24.09 1.526.72 1.789.851.263.131.439.197.503.308.064.11.064.646-.18 1.332z"/>
+            </svg>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Direct Call Secondary Option -->
+    <div class="mt-4 pt-4 border-t border-[var(--border-main)] flex items-center justify-between text-xs">
+      <span class="text-[var(--text-muted)]">Prefer talking on phone?</span>
+      <a
+        href={modalTelUrl}
+        class="inline-flex items-center gap-1.5 font-bold text-[var(--text-main)] hover:text-[#84cc16] dark:hover:text-[#ccff00] transition-colors py-1 px-2.5 rounded-lg bg-[var(--bg-card-alt)] border border-[var(--border-main)]"
+      >
+        <svg class="w-3.5 h-3.5 text-[#84cc16] dark:text-[#ccff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Call {gymConfig.phone}</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('quick-enquiry-modal');
+  const backdrop = document.getElementById('modal-backdrop');
+  const closeBtn = document.getElementById('close-modal-btn');
+  const openButtons = document.querySelectorAll('.open-enquiry-modal');
+  const modalOptionLinks = document.querySelectorAll('.modal-option-link');
+
+  function openModal(e: Event) {
+    e.preventDefault();
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  openButtons.forEach((btn) => btn.addEventListener('click', openModal));
+  backdrop?.addEventListener('click', closeModal);
+  closeBtn?.addEventListener('click', closeModal);
+
+  // Close modal when any enquiry option is clicked so body scrolling is restored
+  modalOptionLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      closeModal();
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+</script>

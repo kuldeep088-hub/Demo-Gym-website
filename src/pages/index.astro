@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import SocialProof from '../components/SocialProof.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import Facilities from '../components/Facilities.astro';
+import Membership from '../components/Membership.astro';
+import MobileAppExperience from '../components/MobileAppExperience.astro';
+import Trainers from '../components/Trainers.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Gallery from '../components/Gallery.astro';
+import FAQ from '../components/FAQ.astro';
+import LocationHours from '../components/LocationHours.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import MobileStickyBar from '../components/MobileStickyBar.astro';
+import QuickEnquiryModal from '../components/QuickEnquiryModal.astro';
+import LiveNotificationToast from '../components/LiveNotificationToast.astro';
+import { gymConfig } from '../data/gymConfig';
+---
+
+<Layout
+  title={`${gymConfig.gymName} | Premium Gym in Jaipur`}
+  description="Train stronger at Ironcore Fitness, a premium gym in Jaipur with expert trainers, modern equipment and flexible membership plans."
+>
+  <Navbar />
+  
+  <main class="flex-1 pb-24 sm:pb-0">
+    <Hero />
+    <SocialProof />
+    <WhyChooseUs />
+    <Facilities />
+    <Membership />
+    <MobileAppExperience />
+    <Trainers />
+    <Testimonials />
+    <Gallery />
+    <FAQ />
+    <LocationHours />
+    <FinalCTA />
+  </main>
+
+  <Footer />
+
+  <!-- High-Converting Interaction Overlays & Widgets -->
+  <FloatingWhatsApp />
+  <MobileStickyBar />
+  <QuickEnquiryModal />
+  <LiveNotificationToast />
+</Layout>

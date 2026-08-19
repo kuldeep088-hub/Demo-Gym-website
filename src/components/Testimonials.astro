@@ -1,0 +1,74 @@
+---
+import { gymConfig } from '../data/gymConfig';
+---
+
+<section id="reviews" class="py-16 sm:py-24 lg:py-32 relative bg-[var(--bg-main)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-20">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-main)] text-[#84cc16] dark:text-[#ccff00] text-xs font-bold uppercase tracking-widest mb-2.5 shadow-sm">
+        Member Stories
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase font-['Bebas_Neue',sans-serif] text-[var(--text-main)]">
+        REAL PEOPLE. REAL PROGRESS.
+      </h2>
+      <p class="mt-2 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed">
+        Hear directly from active members who transformed their routine, strength, and discipline with us.
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      {gymConfig.testimonials.map((review) => (
+        <div class="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-main)] p-6 sm:p-8 flex flex-col justify-between hover:border-[#ccff00]/40 transition-all duration-300 shadow-xl">
+          
+          <div>
+            <!-- Star Ratings -->
+            <div class="flex items-center gap-1 text-[#84cc16] dark:text-[#ccff00] mb-4 sm:mb-6">
+              {[...Array(review.rating)].map(() => (
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              ))}
+            </div>
+
+            <!-- Quote -->
+            <blockquote class="text-sm sm:text-base text-[var(--text-sub)] leading-relaxed italic font-normal">
+              "{review.quote}"
+            </blockquote>
+          </div>
+
+          <!-- Author Info -->
+          <div class="mt-6 pt-5 border-t border-[var(--border-main)] flex items-center gap-3">
+            <img
+              src={review.avatar}
+              alt={review.name}
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-[var(--border-main)] shrink-0"
+              loading="lazy"
+            />
+            <div>
+              <div class="font-bold text-[var(--text-main)] text-sm sm:text-base">
+                {review.name}
+              </div>
+              <div class="text-[11px] sm:text-xs text-[#84cc16] dark:text-[#ccff00] font-semibold">
+                Goal: {review.goal}
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-[var(--text-muted)] font-medium">
+                {review.duration}
+              </div>
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- Google Reviews Trust Footnote -->
+    <div class="mt-8 sm:mt-12 text-center flex items-center justify-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <span class="text-[11px] sm:text-xs">4.9 / 5.0 Average Rating across 350+ Google Reviews</span>
+    </div>
+
+  </div>
+</section>
